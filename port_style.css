@@ -1,55 +1,38 @@
 /* ============================================
    THEME VARIABLES
+   Real color/shape/type values live in md3-tokens.css
+   (loaded before this file). These are semantic
+   aliases onto the MD3 system tokens, so every
+   component below stays token-driven.
    ============================================ */
-:root,
-[data-theme="dark"] {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-card: rgba(255, 255, 255, 0.02);
-  --bg-card-hover: rgba(77, 166, 255, 0.05);
-  --bg-tag: rgba(255, 255, 255, 0.05);
-  --bg-navbar: rgba(10, 10, 10, 0.95);
+:root {
+  --bg-primary: var(--md-sys-color-surface);
+  --bg-secondary: var(--md-sys-color-surface-container-low);
+  --bg-card: var(--md-sys-color-surface-container);
+  --bg-card-hover: var(--md-sys-color-surface-container-high);
+  --bg-tag: var(--md-sys-color-surface-container-high);
+  --bg-navbar: var(--md-sys-color-surface-container);
 
-  --text-primary: #ffffff;
-  --text-secondary: #e0e0e0;
-  --text-muted: #b0b0b0;
-  --text-faint: #808080;
+  --text-primary: var(--md-sys-color-on-surface);
+  --text-secondary: var(--md-sys-color-on-surface);
+  --text-muted: var(--md-sys-color-on-surface-variant);
+  --text-faint: var(--md-sys-color-outline);
 
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-tag: rgba(255, 255, 255, 0.1);
+  --border-subtle: var(--md-sys-color-outline-variant);
+  --border-tag: var(--md-sys-color-outline-variant);
 
-  --accent-pink: #ff69b4;
-  --accent-blue: #4da6ff;
+  --accent-pink: var(--md-sys-color-primary);
+  --accent-blue: var(--md-sys-color-secondary);
+  --accent-link: var(--md-sys-color-link);
 
-  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.4);
-  --shadow-card-hover: 0 25px 70px rgba(77, 166, 255, 0.3);
-  --shadow-hero: 0 20px 60px rgba(255, 105, 180, 0.3);
-  --shadow-hero-hover: 0 25px 70px rgba(77, 166, 255, 0.4);
-}
+  --accent-pink-hover: var(--md-sys-color-primary-hover);
+  --accent-blue-hover: var(--md-sys-color-secondary-hover);
+  --accent-link-hover: var(--md-sys-color-link-hover);
 
-[data-theme="light"] {
-  --bg-primary: #fafaf8;
-  --bg-secondary: #f0ede8;
-  --bg-card: rgba(0, 0, 0, 0.02);
-  --bg-card-hover: rgba(77, 130, 200, 0.06);
-  --bg-tag: rgba(0, 0, 0, 0.04);
-  --bg-navbar: rgba(250, 250, 248, 0.97);
-
-  --text-primary: #1a1a1a;
-  --text-secondary: #2a2a2a;
-  --text-muted: #555555;
-  --text-faint: #888888;
-
-  --border-subtle: rgba(0, 0, 0, 0.1);
-  --border-tag: rgba(0, 0, 0, 0.12);
-
-  --accent-pink: #d6006e;
-  --accent-blue: #1a6bcc;
-
-  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.1);
-  --shadow-card-hover: 0 25px 70px rgba(26, 107, 204, 0.2);
-  --shadow-hero: 0 20px 60px rgba(214, 0, 110, 0.15);
-  --shadow-hero-hover: 0 25px 70px rgba(26, 107, 204, 0.25);
+  --shadow-card: var(--md-sys-elevation-level1);
+  --shadow-card-hover: var(--md-sys-elevation-level3);
+  --shadow-hero: var(--md-sys-elevation-level2);
+  --shadow-hero-hover: var(--md-sys-elevation-level3);
 }
 
 /* ============================================
@@ -72,12 +55,12 @@
   gap: 0.3rem;
   background: none;
   border: none;
-  font-family: 'Georgia', serif;
+  font-family: var(--md-sys-typescale-font);
   padding: 0;
 }
 
 .nav-dropdown-trigger:hover {
-  color: var(--accent-blue);
+  color: var(--accent-pink);
 }
 
 .nav-dropdown-trigger .dropdown-arrow {
@@ -98,7 +81,7 @@
   min-width: 240px;
   background: var(--bg-navbar);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-small);
   padding: 0.75rem 0.5rem 0.5rem;
   margin-top: 0;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
@@ -132,7 +115,7 @@
   display: flex;
   flex-direction: column;
   padding: 0.7rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-small);
   text-decoration: none;
   transition: background 0.2s ease, color 0.2s ease;
   gap: 0.15rem;
@@ -150,7 +133,7 @@
 }
 
 .nav-dropdown-item:hover .item-title {
-  color: var(--accent-blue);
+  color: var(--accent-pink);
 }
 
 .nav-dropdown-item .item-subtitle {
@@ -176,21 +159,23 @@
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 50%;
-  border: 2px solid var(--border-subtle);
-  background: var(--bg-card);
-  backdrop-filter: blur(10px);
+  border: none;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  box-shadow: var(--md-sys-elevation-level1);
 }
 
 #theme-toggle:hover {
-  border-color: var(--accent-pink);
-  transform: scale(1.1);
-  box-shadow: 0 6px 25px rgba(255, 105, 180, 0.3);
+  background: var(--md-sys-color-secondary-container-hover);
+  transform: scale(1.06);
+  box-shadow: var(--md-sys-elevation-level2);
 }
 
 .theme-icon {
@@ -217,7 +202,7 @@
 }
 
 body {
-  font-family: 'Georgia', serif;
+  font-family: var(--md-sys-typescale-font);
   background-color: var(--bg-primary);
   color: var(--text-secondary);
   line-height: 1.6;
@@ -242,7 +227,7 @@ body::before {
   height: 700px;
   top: -250px;
   right: -200px;
-  background: radial-gradient(circle, rgba(255, 105, 180, 0.07) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(var(--md-ref-primary-rgb), 0.07) 0%, transparent 65%);
 }
 
 body::after {
@@ -250,7 +235,7 @@ body::after {
   height: 600px;
   bottom: -200px;
   left: -150px;
-  background: radial-gradient(circle, rgba(77, 166, 255, 0.07) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(var(--md-ref-secondary-rgb), 0.07) 0%, transparent 65%);
 }
 
 .bg-graphics {
@@ -266,13 +251,13 @@ body::after {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 105, 180, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(77, 166, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(var(--md-ref-primary-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--md-ref-secondary-rgb), 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
 h1, h2 {
-  font-family: 'Georgia', serif;
+  font-family: var(--md-sys-typescale-font);
   font-weight: 400;
 }
 .navbar, section, footer { position: relative; z-index: 1; }
@@ -295,11 +280,22 @@ h1, h2 {
 }
 
 .logo {
-  font-size: 2rem;
-  font-weight: 300;
-  color: var(--accent-pink);
-  font-family: 'Georgia', serif;
-  font-style: italic;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 2.5rem;
+  width: auto;
+  display: block;
+}
+
+/* The logo art is a near-black fill — on true black it nearly
+   disappears, so dark mode gets a soft light rim to keep the
+   letterforms readable. */
+[data-theme="dark"] .logo img {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5))
+          drop-shadow(0 0 3px rgba(255, 255, 255, 0.25));
 }
 
 .nav-links {
@@ -317,11 +313,15 @@ h1, h2 {
 }
 
 .nav-links a:hover {
-  color: var(--accent-blue);
+  color: var(--accent-pink);
 }
 
 .nav-links a.linkedin {
-  color: var(--accent-blue);
+  color: var(--accent-link);
+}
+
+.nav-links a.linkedin:hover {
+  color: var(--accent-link-hover);
 }
 
 /* ============================================
@@ -343,9 +343,9 @@ h1, h2 {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 60% 50% at 20% 25%, rgba(255, 105, 180, 0.16), transparent 60%),
-    radial-gradient(ellipse 55% 50% at 80% 80%, rgba(77, 166, 255, 0.15), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(138, 43, 226, 0.1), transparent 65%);
+    radial-gradient(ellipse 60% 50% at 20% 25%, rgba(var(--md-ref-primary-rgb), 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 80% 80%, rgba(var(--md-ref-secondary-rgb), 0.15), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(var(--md-ref-tertiary-rgb), 0.1), transparent 65%);
 }
 
 .hero-viewport .navbar {
@@ -368,29 +368,10 @@ h1, h2 {
   align-self: center;
 }
 
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.9rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 1.5rem;
-  transition: color 0.3s ease;
-}
-
-.status-dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background-color: #27c93f;
-  box-shadow: 0 0 8px rgba(39, 201, 63, 0.6);
-}
-
 .hero-name {
   font-size: 5.25rem;
-  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.15;
   color: var(--accent-pink);
   margin-bottom: 0.75rem;
@@ -422,14 +403,17 @@ h1, h2 {
   align-items: center;
   gap: 0.6rem;
   padding: 1rem 1.85rem;
-  background-color: var(--accent-pink);
-  color: #ffffff;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
   text-decoration: none;
-  border-radius: 50px;
-  font-size: 1.05rem;
-  font-family: 'Georgia', serif;
-  box-shadow: var(--shadow-hero);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: 500;
+  font-family: var(--md-sys-typescale-font);
+  box-shadow: var(--md-sys-elevation-level0);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
 .btn-selected-work .arrow-down {
@@ -437,8 +421,8 @@ h1, h2 {
 }
 
 .btn-selected-work:hover {
-  background-color: var(--accent-blue);
-  box-shadow: var(--shadow-hero-hover);
+  background-color: var(--accent-pink-hover);
+  box-shadow: var(--md-sys-elevation-level2);
 }
 
 .btn-selected-work:hover .arrow-down {
@@ -502,7 +486,7 @@ h1, h2 {
 
 .view-case-study {
   display: inline-block;
-  color: var(--accent-blue);
+  color: var(--accent-pink);
   text-decoration: none;
   font-size: 1.1rem;
   transition: all 0.3s ease;
@@ -516,12 +500,12 @@ h1, h2 {
   left: 0;
   width: 0;
   height: 2px;
-  background-color: var(--accent-blue);
-  transition: width 0.3s ease;
+  background-color: var(--accent-pink);
+  transition: width 0.3s ease, background-color 0.3s ease;
 }
 
-.view-case-study:hover::after { width: 100%; }
-.view-case-study:hover { color: var(--accent-pink); }
+.view-case-study:hover { color: var(--accent-pink-hover); }
+.view-case-study:hover::after { width: 100%; background-color: var(--accent-pink-hover); }
 
 /* ============================================
    PROJECT IMAGES
@@ -536,7 +520,7 @@ h1, h2 {
   width: 100%;
   max-width: 600px;
   height: auto;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-medium);
   box-shadow: var(--shadow-card);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   object-fit: cover;
@@ -567,7 +551,7 @@ h1, h2 {
   flex-direction: column;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 16px;
+  border-radius: var(--md-sys-shape-corner-large);
   overflow: hidden;
   box-shadow: var(--shadow-card);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -685,16 +669,17 @@ h1, h2 {
   padding: 0.5rem 1rem;
   background-color: var(--bg-tag);
   border: 1px solid var(--border-tag);
-  border-radius: 20px;
-  font-size: 0.85rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: 500;
   color: var(--text-muted);
-  transition: all 0.3s ease;
+  transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
 .tag:hover {
-  background-color: rgba(77, 130, 200, 0.1);
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
+  background-color: rgba(var(--md-ref-primary-rgb), 0.08);
+  border-color: var(--accent-pink);
+  color: var(--accent-pink);
 }
 
 /* ============================================
@@ -736,7 +721,7 @@ h1, h2 {
   .hero-title { font-size: 1.15rem; }
   .hero-description { font-size: 1rem; }
   .project-details h2 { font-size: 1.8rem; }
-  .project-cover-image { max-width: 100%; border-radius: 8px; }
+  .project-cover-image { max-width: 100%; border-radius: var(--md-sys-shape-corner-small); }
   .project-card-body h2 { font-size: 1.3rem; }
   .project-card-mockup { padding: 1.5rem 1.25rem 1rem; }
   .laptop-screen-image { height: 180px; }
@@ -748,5 +733,5 @@ h1, h2 {
    ============================================ */
 html { scroll-behavior: smooth; }
 
-::selection { background-color: var(--accent-pink); color: #ffffff; }
-::-moz-selection { background-color: var(--accent-pink); color: #ffffff; }
+::selection { background-color: var(--accent-pink); color: var(--md-sys-color-on-primary); }
+::-moz-selection { background-color: var(--accent-pink); color: var(--md-sys-color-on-primary); }

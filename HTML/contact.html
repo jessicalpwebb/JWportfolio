@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact - Jessica Webb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+    <link rel="stylesheet" href="../CSS/md3-tokens.css">
     <link rel="stylesheet" href="../CSS/project-styles.css">
     <style>
         /* ── Contact page specific styles ── */
@@ -92,14 +96,14 @@
         }
 
         .connect-tagline a {
-            color: var(--accent-blue);
+            color: var(--accent-link);
             text-decoration: underline;
             text-underline-offset: 3px;
             transition: color 0.2s;
         }
 
         .connect-tagline a:hover {
-            color: var(--accent-pink);
+            color: var(--accent-link-hover);
         }
 
         .contact-links {
@@ -138,15 +142,15 @@
             flex-shrink: 0;
         }
 
-        .link-icon.linkedin { background: rgba(10, 102, 194, 0.15); }
-        .link-icon.email    { background: rgba(255, 105, 180, 0.12); }
+        .link-icon.linkedin { background: rgba(10, 102, 194, 0.15); } /* LinkedIn's own brand blue, kept for icon recognition */
+        .link-icon.email    { background: rgba(var(--md-ref-primary-rgb), 0.12); }
 
         .link-text strong {
             display: block;
             font-size: 0.9rem;
             color: var(--text-primary);
             font-weight: 400;
-            font-family: 'Georgia', serif;
+            font-family: var(--md-sys-typescale-font);
         }
 
         .link-text span {
@@ -169,7 +173,7 @@
             position: absolute;
             inset: -1px;
             border-radius: 20px;
-            background: linear-gradient(135deg, rgba(255,105,180,0.15), rgba(77,166,255,0.1), transparent 60%);
+            background: linear-gradient(135deg, rgba(var(--md-ref-primary-rgb),0.15), rgba(var(--md-ref-secondary-rgb),0.1), transparent 60%);
             z-index: -1;
             opacity: 0;
             transition: opacity 0.4s;
@@ -209,7 +213,7 @@
             color: var(--text-faint);
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            font-family: 'Georgia', serif;
+            font-family: var(--md-sys-typescale-font);
         }
 
         .form-group label .req {
@@ -226,7 +230,7 @@
             padding: 0.85rem 1.1rem;
             color: var(--text-primary);
             font-size: 0.95rem;
-            font-family: 'Georgia', serif;
+            font-family: var(--md-sys-typescale-font);
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
             width: 100%;
@@ -235,8 +239,8 @@
         .form-group input:focus,
         .form-group textarea:focus,
         .form-group select:focus {
-            border-color: var(--accent-blue);
-            box-shadow: 0 0 0 3px rgba(77, 166, 255, 0.1);
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 0 3px rgba(var(--md-ref-primary-rgb), 0.12);
         }
 
         .form-group textarea {
@@ -257,7 +261,7 @@
         [data-theme="light"] .form-group input,
         [data-theme="light"] .form-group textarea,
         [data-theme="light"] .form-group select {
-            background: #ffffff;
+            background: var(--md-sys-color-surface-container-lowest);
         }
 
         /* ── Submit button ── */
@@ -266,24 +270,26 @@
             align-items: center;
             gap: 0.6rem;
             padding: 0.95rem 2.2rem;
-            background: linear-gradient(135deg, var(--accent-pink) 0%, #c040a0 100%);
-            color: #ffffff;
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
             border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-family: 'Georgia', serif;
+            border-radius: var(--md-sys-shape-corner-full);
+            font-size: var(--md-sys-typescale-label-large-size);
+            font-weight: 500;
+            font-family: var(--md-sys-typescale-font);
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
             letter-spacing: 0.04em;
-            box-shadow: 0 6px 24px rgba(255, 105, 180, 0.3);
+            box-shadow: var(--md-sys-elevation-level0);
             width: 100%;
             justify-content: center;
             margin-top: 0.5rem;
         }
 
         .submit-btn:hover {
+            background: var(--accent-pink-hover);
             transform: translateY(-2px);
-            box-shadow: 0 10px 32px rgba(255, 105, 180, 0.45);
+            box-shadow: var(--md-sys-elevation-level2);
         }
 
         .submit-btn:active {
@@ -316,15 +322,15 @@
         }
 
         .form-status.success {
-            background: rgba(39, 201, 63, 0.1);
-            border: 1px solid rgba(39, 201, 63, 0.3);
-            color: #27c93f;
+            background: rgba(var(--md-ref-success-rgb), 0.1);
+            border: 1px solid rgba(var(--md-ref-success-rgb), 0.3);
+            color: var(--md-sys-color-success);
         }
 
         .form-status.error {
-            background: rgba(255, 95, 86, 0.1);
-            border: 1px solid rgba(255, 95, 86, 0.3);
-            color: #ff5f56;
+            background: rgba(var(--md-ref-error-rgb), 0.1);
+            border: 1px solid rgba(var(--md-ref-error-rgb), 0.3);
+            color: var(--md-sys-color-error);
         }
 
         /* ── Responsive ── */
@@ -352,19 +358,19 @@
 <body class="has-section-nav">
     <div class="bg-graphics">
         <svg style="position:absolute;top:0;right:0;width:350px;height:350px;overflow:visible" viewBox="0 0 350 350" fill="none">
-            <circle cx="350" cy="0" r="140" stroke="rgba(255,105,180,0.06)" stroke-width="1"/>
-            <circle cx="350" cy="0" r="210" stroke="rgba(77,166,255,0.05)" stroke-width="1"/>
-            <circle cx="350" cy="0" r="280" stroke="rgba(255,105,180,0.03)" stroke-width="1"/>
+            <circle cx="350" cy="0" r="140" stroke="rgba(var(--md-ref-primary-rgb),0.06)" stroke-width="1"/>
+            <circle cx="350" cy="0" r="210" stroke="rgba(var(--md-ref-secondary-rgb),0.05)" stroke-width="1"/>
+            <circle cx="350" cy="0" r="280" stroke="rgba(var(--md-ref-primary-rgb),0.03)" stroke-width="1"/>
         </svg>
         <svg style="position:absolute;bottom:0;left:0;width:250px;height:250px;overflow:visible" viewBox="0 0 250 250" fill="none">
-            <circle cx="0" cy="250" r="100" stroke="rgba(77,166,255,0.07)" stroke-width="1"/>
-            <circle cx="0" cy="250" r="170" stroke="rgba(138,43,226,0.04)" stroke-width="1"/>
+            <circle cx="0" cy="250" r="100" stroke="rgba(var(--md-ref-secondary-rgb),0.07)" stroke-width="1"/>
+            <circle cx="0" cy="250" r="170" stroke="rgba(var(--md-ref-tertiary-rgb),0.04)" stroke-width="1"/>
         </svg>
     </div>
 
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="logo"><a href="../index.html" style="color: inherit; text-decoration: none;">JW</a></div>
+        <div class="logo"><a href="../index.html"><img src="../Other_files/jw-logo.png" alt="JW logo"></a></div>
         <div class="nav-links">
             <a href="../index.html">← Back to Portfolio</a>
             <div class="nav-dropdown">
@@ -430,7 +436,7 @@
                 </a>
                 <a href="mailto:jessicalpwebb@gmail.com" class="contact-link-card">
                     <div class="link-icon email">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff69b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span class="material-symbols-outlined" style="font-size: 18px; color: var(--md-sys-color-primary);">mail</span>
                     </div>
                     <div class="link-text">
                         <strong>Email</strong>
@@ -483,15 +489,15 @@
                 <input type="text" name="_gotcha" style="display:none">
 
                 <button type="submit" class="submit-btn" id="submit-btn">
-                    Send Message <span class="btn-arrow">→</span>
+                    Send Message <span class="btn-arrow material-symbols-outlined icon-inline">arrow_forward</span>
                 </button>
             </form>
 
             <div class="form-status success" id="status-success">
-                ✓ Message sent! I'll get back to you soon.
+                <span class="material-symbols-outlined icon-inline">check_circle</span> Message sent! I'll get back to you soon.
             </div>
             <div class="form-status error" id="status-error">
-                ✗ Something went wrong. Please try emailing me directly.
+                <span class="material-symbols-outlined icon-inline">error</span> Something went wrong. Please try emailing me directly.
             </div>
         </div>
     </div>
@@ -529,14 +535,14 @@
                 if (res.ok) {
                     form.reset();
                     ok.style.display = 'flex';
-                    btn.innerHTML = '✓ Sent! <span class="btn-arrow"></span>';
+                    btn.innerHTML = '<span class="material-symbols-outlined icon-inline">check_circle</span> Sent! <span class="btn-arrow"></span>';
                 } else {
                     throw new Error('non-ok response');
                 }
             } catch {
                 err.style.display = 'flex';
                 btn.disabled = false;
-                btn.innerHTML = 'Send Message <span class="btn-arrow">→</span>';
+                btn.innerHTML = 'Send Message <span class="btn-arrow material-symbols-outlined icon-inline">arrow_forward</span>';
             }
         });
     </script>

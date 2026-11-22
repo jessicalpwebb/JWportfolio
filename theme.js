@@ -12,8 +12,8 @@
     btn.id = 'theme-toggle';
     btn.setAttribute('aria-label', 'Toggle light/dark mode');
     btn.innerHTML = `
-      <span class="theme-icon theme-icon--sun">☀️</span>
-      <span class="theme-icon theme-icon--moon">🌙</span>
+      <span class="theme-icon theme-icon--sun material-symbols-outlined">light_mode</span>
+      <span class="theme-icon theme-icon--moon material-symbols-outlined">dark_mode</span>
     `;
     document.body.appendChild(btn);
     updateButton(btn, root.getAttribute('data-theme'));

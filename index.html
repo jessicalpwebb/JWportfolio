@@ -4,25 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio - UX Designer & Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+    <link rel="stylesheet" href="CSS/md3-tokens.css">
     <link rel="stylesheet" href="port_style.css">
 </head>
 <body>
     <div class="bg-graphics">
         <svg style="position:absolute;top:0;right:0;width:350px;height:350px;overflow:visible" viewBox="0 0 350 350" fill="none">
-            <circle cx="350" cy="0" r="140" stroke="rgba(255,105,180,0.06)" stroke-width="1"/>
-            <circle cx="350" cy="0" r="210" stroke="rgba(77,166,255,0.05)" stroke-width="1"/>
-            <circle cx="350" cy="0" r="280" stroke="rgba(255,105,180,0.03)" stroke-width="1"/>
+            <circle cx="350" cy="0" r="140" stroke="rgba(var(--md-ref-primary-rgb),0.06)" stroke-width="1"/>
+            <circle cx="350" cy="0" r="210" stroke="rgba(var(--md-ref-secondary-rgb),0.05)" stroke-width="1"/>
+            <circle cx="350" cy="0" r="280" stroke="rgba(var(--md-ref-primary-rgb),0.03)" stroke-width="1"/>
         </svg>
         <svg style="position:absolute;bottom:0;left:0;width:250px;height:250px;overflow:visible" viewBox="0 0 250 250" fill="none">
-            <circle cx="0" cy="250" r="100" stroke="rgba(77,166,255,0.07)" stroke-width="1"/>
-            <circle cx="0" cy="250" r="170" stroke="rgba(138,43,226,0.04)" stroke-width="1"/>
+            <circle cx="0" cy="250" r="100" stroke="rgba(var(--md-ref-secondary-rgb),0.07)" stroke-width="1"/>
+            <circle cx="0" cy="250" r="170" stroke="rgba(var(--md-ref-tertiary-rgb),0.04)" stroke-width="1"/>
         </svg>
     </div>
     <!-- Nav + Hero fill the viewport together -->
     <div class="hero-viewport">
         <!-- Navigation -->
         <nav class="navbar">
-            <div class="logo">JW</div>
+            <div class="logo"><img src="Other_files/jw-logo.png" alt="JW logo"></div>
             <div class="nav-links">
                 <div class="nav-dropdown">
                 <button class="nav-dropdown-trigger">Projects <span class="dropdown-arrow">▼</span></button>
@@ -53,14 +57,13 @@
         <!-- Hero Section -->
         <section class="hero">
             <div class="hero-content">
-                <p class="hero-status"><span class="status-dot"></span>Available for Work</p>
                 <h1 class="hero-name">Jessica Webb</h1>
                 <p class="hero-title">UX Design Engineer</p>
                 <p class="hero-description">
                     Computer Science student at UCCS with a minor in User Experience, passionate about building thoughtful, human-centered products. I want to bridge the gap between UX Design and Software Engineering.
                 </p>
                 <div class="hero-actions">
-                    <a href="#selected-work" class="btn-selected-work">Selected Work <span class="arrow-down">↓</span></a>
+                    <a href="#selected-work" class="btn-selected-work">Selected Work <span class="arrow-down material-symbols-outlined icon-inline">arrow_downward</span></a>
                 </div>
             </div>
             <div class="hero-image">
@@ -98,7 +101,7 @@
                 <p>
                     Audited an enterprise design system, built the components it was missing, and helped rebuild a legacy product on top of it using AI-assisted workflows
                 </p>
-                <a href="HTML/allegion_sum.html" class="view-case-study">View Project →</a>
+                <a href="HTML/allegion_sum.html" class="view-case-study">View Project <span class="material-symbols-outlined icon-inline">arrow_forward</span></a>
             </div>
         </article>
 
@@ -129,7 +132,7 @@
                 <p>
                     Developed a stock website with AI features
                 </p>
-                <a href="HTML/portfolAI_sum.html" class="view-case-study">View Project →</a>
+                <a href="HTML/portfolAI_sum.html" class="view-case-study">View Project <span class="material-symbols-outlined icon-inline">arrow_forward</span></a>
             </div>
         </article>
 
@@ -160,7 +163,7 @@
                 <p>
                     Conducted UX research to evaluate usability on recreational website
                 </p>
-                <a href="HTML/ppora_sum.html" class="view-case-study">View Project →</a>
+                <a href="HTML/ppora_sum.html" class="view-case-study">View Project <span class="material-symbols-outlined icon-inline">arrow_forward</span></a>
             </div>
         </article>
 
@@ -191,7 +194,7 @@
                 <p>
                     Designed an improved prototype for UCCS Program Finder Tool
                 </p>
-                <a href="HTML/prog_finder_sum.html" class="view-case-study">View Project →</a>
+                <a href="HTML/prog_finder_sum.html" class="view-case-study">View Project <span class="material-symbols-outlined icon-inline">arrow_forward</span></a>
             </div>
         </article>
     </section>
@@ -213,7 +216,7 @@
                 <span class="tag">Brand Guidelines</span>
                 <span class="tag">Audience Research</span>
             </div>
-            <a href="HTML/content_sum.html" class="view-case-study">View Project →</a>
+            <a href="HTML/content_sum.html" class="view-case-study">View Project <span class="material-symbols-outlined icon-inline">arrow_forward</span></a>
         </div>
     </section>-->
 

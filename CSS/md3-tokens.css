@@ -1,0 +1,276 @@
+/* ============================================
+   MATERIAL DESIGN 3 — DESIGN TOKENS
+   Brand system: true-black dark mode, dark-pink
+   primary, dark-blue secondary (tonal + external
+   links only), muted violet tertiary (decorative/
+   categorical accent, e.g. the old orphaned
+   "priority"/"blue-card" style widgets).
+   Loaded by every page before its page-level stylesheet.
+   ============================================ */
+
+/* ============================================
+   ICON SYSTEM: Material Symbols Outlined
+   Usage: <span class="material-symbols-outlined">search</span>
+   Inline (next to text, e.g. link arrows): add .icon-inline too.
+   ============================================ */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+.icon-inline {
+  font-size: 1.15em;
+  vertical-align: -0.22em;
+}
+
+:root,
+[data-theme="dark"] {
+  /* ---- Neutral surfaces: true black ---- */
+  --md-sys-color-surface: #000000;
+  --md-sys-color-on-surface: #F0F0F0;
+  --md-sys-color-on-surface-variant: #B8B8B8;
+
+  --md-sys-color-surface-dim: #000000;
+  --md-sys-color-surface-bright: #2B2B2B;
+  --md-sys-color-surface-container-lowest: #000000;
+  --md-sys-color-surface-container-low: #0A0A0A;
+  --md-sys-color-surface-container: #121212;
+  --md-sys-color-surface-container-high: #1C1C1C;
+  --md-sys-color-surface-container-highest: #262626;
+
+  --md-sys-color-outline: #6E6E6E;
+  --md-sys-color-outline-variant: #383838;
+
+  --md-sys-color-inverse-surface: #F0F0F0;
+  --md-sys-color-inverse-on-surface: #1A1A1A;
+  --md-sys-color-inverse-primary: #B3005E;
+
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-shadow: #000000;
+  --md-sys-elevation-shadow-color: 0, 0, 0;
+
+  /* ---- Primary: dark pink — buttons, some containers/highlights ----
+     #DE1280 rather than a lower-luminance magenta: on true black, a
+     literally darker pink drops under 4.5:1 AA for normal text. This
+     value clears AA both as text-on-black (4.5:1) and white-on-fill
+     for buttons (4.66:1). */
+  --md-sys-color-primary: #DE1280;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #4A0027;
+  --md-sys-color-on-primary-container: #FFD6E8;
+
+  /* ---- Secondary: dark blue — tonal surfaces + external-destination buttons only ---- */
+  --md-sys-color-secondary: #0D47A1;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #0A2550;
+  --md-sys-color-on-secondary-container: #CFE3FF;
+
+  /* ---- Tertiary: muted violet — decorative/categorical accent only (never brand-level) ---- */
+  --md-sys-color-tertiary: #8C5CF0;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #2E1B52;
+  --md-sys-color-on-tertiary-container: #E6D9FF;
+
+  /* ---- Link: plain anchor text to destinations outside the portfolio ----
+     Brighter than --md-sys-color-secondary specifically so it clears
+     WCAG AA (4.5:1) as body-sized text directly on true black; #1A6BCC
+     only reaches ~4:1 there, though it's fine as large text/UI. */
+  --md-sys-color-link: #4D9FFF;
+
+  /* ---- Status roles ---- */
+  --md-sys-color-error: #F2B8B5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8C1D18;
+  --md-sys-color-on-error-container: #F9DEDC;
+
+  --md-sys-color-success: #8BD78B;
+  --md-sys-color-on-success: #00390C;
+  --md-sys-color-success-container: #1E5420;
+  --md-sys-color-on-success-container: #A6F5A4;
+
+  --md-sys-color-warning: #FFB951;
+  --md-sys-color-on-warning: #482900;
+  --md-sys-color-warning-container: #693D00;
+  --md-sys-color-on-warning-container: #FFDDB6;
+
+  /* Bare RGB channels for tint overlays: rgba(var(--md-ref-x-rgb), alpha) */
+  --md-ref-primary-rgb: 222, 18, 128;
+  --md-ref-secondary-rgb: 13, 71, 161;
+  --md-ref-tertiary-rgb: 140, 92, 240;
+  --md-ref-link-rgb: 77, 159, 255;
+  --md-ref-error-rgb: 242, 184, 181;
+  --md-ref-success-rgb: 139, 215, 139;
+  --md-ref-warning-rgb: 255, 185, 81;
+}
+
+[data-theme="light"] {
+  /* ---- Neutral surfaces: soft warm gray (dimmed from the original
+     #FAFAFA, which read as too bright) ---- */
+  --md-sys-color-surface: #ECE9E4;
+  --md-sys-color-on-surface: #1A1A1A;
+  --md-sys-color-on-surface-variant: #5C5C5C;
+
+  --md-sys-color-surface-dim: #C7C2B8;
+  --md-sys-color-surface-bright: #F5F3EF;
+  --md-sys-color-surface-container-lowest: #F5F3EF;
+  --md-sys-color-surface-container-low: #E6E3DD;
+  --md-sys-color-surface-container: #E0DDD6;
+  --md-sys-color-surface-container-high: #D8D4CC;
+  --md-sys-color-surface-container-highest: #CECAC1;
+
+  --md-sys-color-outline: #8A8580;
+  --md-sys-color-outline-variant: #D2CEC6;
+
+  --md-sys-color-inverse-surface: #1A1A1A;
+  --md-sys-color-inverse-on-surface: #ECE9E4;
+  --md-sys-color-inverse-primary: #DE1280;
+
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-shadow: #000000;
+  --md-sys-elevation-shadow-color: 0, 0, 0;
+
+  /* ---- Primary: dark pink ---- */
+  --md-sys-color-primary: #B3005E;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #FDE1EC;
+  --md-sys-color-on-primary-container: #5C0030;
+
+  /* ---- Secondary: dark blue — tonal + external-destination buttons only ---- */
+  --md-sys-color-secondary: #0D47A1;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #E3EEFF;
+  --md-sys-color-on-secondary-container: #0A2550;
+
+  /* ---- Tertiary: muted violet — decorative/categorical accent only ---- */
+  --md-sys-color-tertiary: #6A3FA0;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #EDE0FA;
+  --md-sys-color-on-tertiary-container: #2E1152;
+
+  /* ---- Link ---- */
+  --md-sys-color-link: #1A6BCC;
+
+  /* ---- Status roles ---- */
+  --md-sys-color-error: #B3261E;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #F9DEDC;
+  --md-sys-color-on-error-container: #410E0B;
+
+  --md-sys-color-success: #2E7D32;
+  --md-sys-color-on-success: #FFFFFF;
+  --md-sys-color-success-container: #C8E6C9;
+  --md-sys-color-on-success-container: #0C3814;
+
+  --md-sys-color-warning: #8B5000;
+  --md-sys-color-on-warning: #FFFFFF;
+  --md-sys-color-warning-container: #FFDDB6;
+  --md-sys-color-on-warning-container: #2A1700;
+
+  --md-ref-primary-rgb: 179, 0, 94;
+  --md-ref-secondary-rgb: 13, 71, 161;
+  --md-ref-tertiary-rgb: 106, 63, 160;
+  --md-ref-link-rgb: 26, 107, 204;
+  --md-ref-error-rgb: 179, 38, 30;
+  --md-ref-success-rgb: 46, 125, 50;
+  --md-ref-warning-rgb: 139, 80, 0;
+}
+
+:root {
+  /* ---- Shape ---- */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* ---- Elevation: tonal surfaces + neutral shadow only ---- */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1:
+    0 1px 2px rgba(var(--md-sys-elevation-shadow-color), 0.3),
+    0 1px 3px 1px rgba(var(--md-sys-elevation-shadow-color), 0.15);
+  --md-sys-elevation-level2:
+    0 1px 2px rgba(var(--md-sys-elevation-shadow-color), 0.3),
+    0 2px 6px 2px rgba(var(--md-sys-elevation-shadow-color), 0.15);
+  --md-sys-elevation-level3:
+    0 1px 3px rgba(var(--md-sys-elevation-shadow-color), 0.3),
+    0 4px 8px 3px rgba(var(--md-sys-elevation-shadow-color), 0.15);
+  --md-sys-elevation-level4:
+    0 2px 3px rgba(var(--md-sys-elevation-shadow-color), 0.3),
+    0 6px 10px 4px rgba(var(--md-sys-elevation-shadow-color), 0.15);
+  --md-sys-elevation-level5:
+    0 4px 4px rgba(var(--md-sys-elevation-shadow-color), 0.3),
+    0 8px 12px 6px rgba(var(--md-sys-elevation-shadow-color), 0.15);
+
+  /* ---- Typography: Roboto Flex type scale ---- */
+  --md-sys-typescale-font: 'Roboto Flex', 'Roboto', system-ui, sans-serif;
+
+  --md-sys-typescale-display-large-size: 3.5625rem;
+  --md-sys-typescale-display-large-line-height: 4rem;
+  --md-sys-typescale-display-medium-size: 2.8125rem;
+  --md-sys-typescale-display-medium-line-height: 3.25rem;
+  --md-sys-typescale-display-small-size: 2.25rem;
+  --md-sys-typescale-display-small-line-height: 2.75rem;
+
+  --md-sys-typescale-headline-large-size: 2rem;
+  --md-sys-typescale-headline-large-line-height: 2.5rem;
+  --md-sys-typescale-headline-medium-size: 1.75rem;
+  --md-sys-typescale-headline-medium-line-height: 2.25rem;
+  --md-sys-typescale-headline-small-size: 1.5rem;
+  --md-sys-typescale-headline-small-line-height: 2rem;
+
+  --md-sys-typescale-title-large-size: 1.375rem;
+  --md-sys-typescale-title-large-line-height: 1.75rem;
+  --md-sys-typescale-title-medium-size: 1rem;
+  --md-sys-typescale-title-medium-line-height: 1.5rem;
+  --md-sys-typescale-title-small-size: 0.875rem;
+  --md-sys-typescale-title-small-line-height: 1.25rem;
+
+  --md-sys-typescale-body-large-size: 1rem;
+  --md-sys-typescale-body-large-line-height: 1.5rem;
+  --md-sys-typescale-body-medium-size: 0.875rem;
+  --md-sys-typescale-body-medium-line-height: 1.25rem;
+  --md-sys-typescale-body-small-size: 0.75rem;
+  --md-sys-typescale-body-small-line-height: 1rem;
+
+  --md-sys-typescale-label-large-size: 0.875rem;
+  --md-sys-typescale-label-large-line-height: 1.25rem;
+  --md-sys-typescale-label-medium-size: 0.75rem;
+  --md-sys-typescale-label-medium-line-height: 1rem;
+  --md-sys-typescale-label-small-size: 0.6875rem;
+  --md-sys-typescale-label-small-line-height: 1rem;
+
+  /* ---- Hover states: lighten toward white ----
+     Kept to 4% for primary/link — on true black, dark-mode primary
+     and the light-mode link color are already near the AA 4.5:1
+     floor (as white-on-fill / as text-on-near-white respectively),
+     so a bigger lighten would fail contrast. Secondary has more
+     headroom since it's fill-only, never plain text. */
+  --md-sys-color-primary-hover: color-mix(in srgb, var(--md-sys-color-primary) 96%, white 4%);
+  --md-sys-color-secondary-hover: color-mix(in srgb, var(--md-sys-color-secondary) 90%, white 10%);
+  --md-sys-color-secondary-container-hover: color-mix(in srgb, var(--md-sys-color-secondary-container) 85%, white 15%);
+  --md-sys-color-link-hover: color-mix(in srgb, var(--md-sys-color-link) 96%, white 4%);
+
+  /* ---- Motion ---- */
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-sys-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-duration-short: 200ms;
+  --md-sys-motion-duration-medium: 300ms;
+  --md-sys-motion-duration-long: 500ms;
+}
