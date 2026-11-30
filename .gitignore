@@ -1,2 +1,5 @@
 # Source materials (confidential/internal) — not for the public site
 allegion/
+
+# Secrets — never commit
+.env
