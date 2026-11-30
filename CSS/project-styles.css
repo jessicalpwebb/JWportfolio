@@ -31,6 +31,12 @@
   --accent-blue-hover: var(--md-sys-color-secondary-hover);
   --accent-link-hover: var(--md-sys-color-link-hover);
 
+  /* Text-safe pink — use for small/plain pink TEXT on a card surface
+     (labels, eyebrows, small headings). Never use for button fills,
+     borders, or large headings — those should keep using --accent-pink. */
+  --accent-pink-text: var(--md-sys-color-primary-text);
+  --accent-pink-text-hover: var(--md-sys-color-primary-text-hover);
+
   --hero-bg: linear-gradient(135deg, rgba(var(--md-ref-primary-rgb), 0.08) 0%, var(--md-sys-color-surface) 50%, rgba(var(--md-ref-secondary-rgb), 0.08) 100%);
   --hero-radial: radial-gradient(circle, rgba(var(--md-ref-primary-rgb), 0.12) 0%, transparent 50%);
 
