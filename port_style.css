@@ -29,6 +29,12 @@
   --accent-blue-hover: var(--md-sys-color-secondary-hover);
   --accent-link-hover: var(--md-sys-color-link-hover);
 
+  /* Text-safe pink — use for small/plain pink TEXT on a card surface
+     (labels, eyebrows, small headings). Never use for button fills,
+     borders, or large headings — those should keep using --accent-pink. */
+  --accent-pink-text: var(--md-sys-color-primary-text);
+  --accent-pink-text-hover: var(--md-sys-color-primary-text-hover);
+
   --shadow-card: var(--md-sys-elevation-level1);
   --shadow-card-hover: var(--md-sys-elevation-level3);
   --shadow-hero: var(--md-sys-elevation-level2);
@@ -432,21 +438,89 @@ h1, h2 {
 .hero-image {
   display: flex;
   justify-content: center;
-  align-items: flex-end;
+  align-items: center;
   height: 100%;
 }
 
-.hero-cover-image {
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  max-height: 90vh;
-  object-fit: contain;
+/* Decorative hero visual — replaces the personal photo with an abstract
+   brand composition (color-token blobs + the JW mark) so the hero stays
+   balanced without needing a photo. Purely decorative: aria-hidden, no
+   information lives here that isn't already in the surrounding text. */
+.hero-visual {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: transform 0.3s ease;
 }
 
-.hero-cover-image:hover {
+.hero-visual:hover {
   transform: scale(1.02);
+}
+
+.hero-visual-orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 50%;
+}
+
+.hero-visual-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.hero-visual-blob--a {
+  width: 62%;
+  height: 62%;
+  top: 2%;
+  left: 6%;
+  background: radial-gradient(circle at 35% 30%, rgba(var(--md-ref-primary-rgb), 0.5), rgba(var(--md-ref-primary-rgb), 0) 70%);
+}
+
+.hero-visual-blob--b {
+  width: 55%;
+  height: 55%;
+  bottom: 0%;
+  right: 2%;
+  background: radial-gradient(circle at 60% 60%, rgba(var(--md-ref-tertiary-rgb), 0.45), rgba(var(--md-ref-tertiary-rgb), 0) 70%);
+}
+
+.hero-visual-blob--c {
+  width: 40%;
+  height: 40%;
+  bottom: 16%;
+  left: 0%;
+  background: radial-gradient(circle at 50% 50%, rgba(var(--md-ref-secondary-rgb), 0.4), rgba(var(--md-ref-secondary-rgb), 0) 70%);
+}
+
+.hero-visual-badge {
+  position: relative;
+  z-index: 1;
+  width: 42%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--md-sys-elevation-level3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.hero-visual-logo {
+  width: 70%;
+  height: auto;
+  display: block;
+}
+
+[data-theme="dark"] .hero-visual-logo {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5))
+          drop-shadow(0 0 3px rgba(255, 255, 255, 0.25));
 }
 
 /* ============================================
@@ -703,7 +777,7 @@ h1, h2 {
   .hero { grid-template-columns: 1fr; padding: 4rem 5%; }
   .hero-content { order: 1; }
   .hero-image { order: 2; align-items: center; }
-  .hero-cover-image { max-height: 60vh; }
+  .hero-visual { width: min(100%, 320px); }
   .hero-name { font-size: 3rem; }
   .hero-title { font-size: 1.4rem; }
   .project { grid-template-columns: 1fr; padding: 4rem 5%; }

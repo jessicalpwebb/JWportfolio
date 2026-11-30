@@ -72,6 +72,17 @@
   --md-sys-color-primary-container: #4A0027;
   --md-sys-color-on-primary-container: #FFD6E8;
 
+  /* --md-sys-color-primary alone can't also guarantee AA for small plain
+     TEXT set on elevated card surfaces (surface-container-high lightens
+     enough in dark mode to drop that pairing to ~3.7:1) without hurting
+     the separate white-on-fill button guarantee above. Same reasoning as
+     the dedicated --md-sys-color-link below: a brighter, text-only
+     variant. Use this (never --md-sys-color-primary) for small pink body
+     text/labels on a card; keep using --md-sys-color-primary for fills,
+     borders, icons, and large headings (those already clear 3:1/4.5:1). */
+  --md-sys-color-primary-text: #E64DA0;
+  --md-sys-color-primary-text-hover: #E754A4;
+
   /* ---- Secondary: dark blue — tonal surfaces + external-destination buttons only ---- */
   --md-sys-color-secondary: #0D47A1;
   --md-sys-color-on-secondary: #FFFFFF;
@@ -148,6 +159,13 @@
   --md-sys-color-primary-container: #FDE1EC;
   --md-sys-color-on-primary-container: #5C0030;
 
+  /* Same text-only variant as dark mode (see that block for why). Light
+     mode's base primary already clears AA against both card tiers it's
+     used as text on (5.0:1 / 4.6:1), so this just aliases it — kept as
+     its own token so both themes expose the same name. */
+  --md-sys-color-primary-text: #B3005E;
+  --md-sys-color-primary-text-hover: #A50056;
+
   /* ---- Secondary: dark blue — tonal + external-destination buttons only ---- */
   --md-sys-color-secondary: #0D47A1;
   --md-sys-color-on-secondary: #FFFFFF;
@@ -160,8 +178,15 @@
   --md-sys-color-tertiary-container: #EDE0FA;
   --md-sys-color-on-tertiary-container: #2E1152;
 
-  /* ---- Link ---- */
-  --md-sys-color-link: #1A6BCC;
+  /* ---- Link ----
+     #145099, darker than the original #1A6BCC: that value was tuned
+     against the page's old, brighter background (#FAFAFA) and against
+     plain surfaces. After the later "too bright" dimming pass darkened
+     the whole light-mode surface ladder, #1A6BCC dropped to ~3.5–3.9:1
+     against the now-darker elevated card tiers (surface-container /
+     -high) — under AA. This value clears 4.5:1 against every surface
+     tier it's actually used as text on. */
+  --md-sys-color-link: #145099;
 
   /* ---- Status roles ---- */
   --md-sys-color-error: #B3261E;
@@ -182,7 +207,7 @@
   --md-ref-primary-rgb: 179, 0, 94;
   --md-ref-secondary-rgb: 13, 71, 161;
   --md-ref-tertiary-rgb: 106, 63, 160;
-  --md-ref-link-rgb: 26, 107, 204;
+  --md-ref-link-rgb: 20, 80, 153;
   --md-ref-error-rgb: 179, 38, 30;
   --md-ref-success-rgb: 46, 125, 50;
   --md-ref-warning-rgb: 139, 80, 0;
