@@ -789,8 +789,22 @@ h1, h2 {
 }
 
 @media (max-width: 600px) {
-  .navbar { padding: 1.5rem 5%; }
-  .nav-links { gap: 1rem; font-size: 0.9rem; }
+  .navbar { padding: 1.5rem 5%; flex-wrap: wrap; row-gap: 0.75rem; }
+  .nav-links { flex-wrap: wrap; row-gap: 0.5rem; gap: 1rem; font-size: 0.9rem; }
+  .nav-links a, .nav-dropdown-trigger { white-space: nowrap; }
+
+  /* .nav-dropdown-menu anchors to .nav-dropdown by default. "Projects" sits
+     right after the logo here, so a right:0 menu growing 240px leftward from
+     that point runs off the left edge of the screen. Drop .nav-dropdown back
+     into normal flow so the menu anchors to .navbar (already position:relative)
+     instead, landing predictably under the whole nav.
+     On this page .navbar also lives inside .hero-viewport, which clips with
+     overflow:hidden — position:absolute would still get cropped by that
+     ancestor. .navbar's backdrop-filter makes it the containing block for
+     fixed-position descendants too, so switching to fixed keeps the same
+     geometry (still anchored to .navbar) while escaping that clip. */
+  .nav-dropdown { position: static; }
+  .nav-dropdown-menu { position: fixed; left: 5%; right: 5%; width: auto; min-width: 0; }
   .hero-name { font-size: 2.25rem; }
   .hero-title { font-size: 1.15rem; }
   .hero-description { font-size: 1rem; }
