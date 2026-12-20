@@ -6,6 +6,20 @@
   // Apply theme immediately to prevent flash
   const savedTheme = localStorage.getItem(STORAGE_KEY) || 'dark';
   root.setAttribute('data-theme', savedTheme);
+  syncSpotifyEmbeds(savedTheme);
+
+  // Spotify's embed widget ignores the page's CSS theme vars, so it needs
+  // its `theme` query param flipped (0 = dark, 1 = light) to match.
+  function syncSpotifyEmbeds(theme) {
+    const spotifyTheme = theme === 'light' ? '1' : '0';
+    document.querySelectorAll('iframe.spotify-embed').forEach(function (iframe) {
+      const url = new URL(iframe.src, window.location.href);
+      if (url.searchParams.get('theme') !== spotifyTheme) {
+        url.searchParams.set('theme', spotifyTheme);
+        iframe.src = url.toString();
+      }
+    });
+  }
 
   function createToggleButton() {
     const btn = document.createElement('button');
@@ -31,6 +45,7 @@
     root.setAttribute('data-theme', next);
     localStorage.setItem(STORAGE_KEY, next);
     updateButton(document.getElementById('theme-toggle'), next);
+    syncSpotifyEmbeds(next);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

@@ -1504,6 +1504,10 @@ html { scroll-behavior: smooth; }
   z-index: 900;
   display: flex;
   justify-content: center;
+  /* When the tabs overflow, centering has no scroll room on one side and
+     clips tabs there instead — "safe" falls back to start-alignment so every
+     tab stays reachable by scrolling right from the first one. */
+  justify-content: safe center;
   align-items: stretch;
   background: var(--bg-navbar);
   border-top: 1px solid var(--border-subtle);
@@ -1565,8 +1569,11 @@ body.has-section-nav { padding-bottom: 4rem; }
 body.has-section-nav #theme-toggle { bottom: 5.5rem; }
 
 @media (max-width: 600px) {
-  .section-nav { flex-wrap: wrap; justify-content: flex-start; }
-  .section-nav-link { padding: 0.5rem 0.7rem; font-size: 0.58rem; flex-shrink: 1; min-width: 0; }
+  /* Scroll, don't wrap — wrapping wrapped the tabs into an uneven two-row
+     block with no clear grouping. A single scrollable row keeps the tabs
+     legible as one control and matches the bottom tab-bar pattern users
+     already know from native apps. */
+  .section-nav-link { padding: 0.5rem 0.9rem; font-size: 0.62rem; }
   .section-nav-link .nav-index { display: none; }
   body.has-section-nav #theme-toggle { bottom: 5rem; }
 }
@@ -1606,5 +1613,14 @@ body.has-section-nav #theme-toggle { bottom: 5.5rem; }
   .reflection-box-large h3 { font-size: 2rem; }
   #theme-toggle { bottom: 1.5rem; right: 1.5rem; }
   .navbar { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1rem 5%; }
-  .nav-links { gap: 1rem; font-size: 0.85rem; }
+  .nav-links { flex-wrap: wrap; row-gap: 0.5rem; gap: 1rem; font-size: 0.85rem; }
+  .nav-links a, .nav-dropdown-trigger { white-space: nowrap; }
+
+  /* .nav-dropdown-menu anchors to .nav-dropdown by default, which can land
+     anywhere mid-row once .nav-links wraps — pushing a right:0 menu off the
+     left edge of the screen. Drop .nav-dropdown back into normal flow so the
+     menu instead anchors to .navbar (already position:relative), landing
+     predictably under the whole nav, inset to match the navbar's own padding. */
+  .nav-dropdown { position: static; }
+  .nav-dropdown-menu { left: 5%; right: 5%; width: auto; min-width: 0; }
 }
